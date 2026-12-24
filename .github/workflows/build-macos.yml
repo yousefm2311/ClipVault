@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run tests
+        run: swift test
+
+      - name: Build ClipVault.app
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Package app
+        run: ditto -c -k --keepParent ClipVault.app ClipVault-macOS.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClipVault-macOS
+          path: ClipVault-macOS.zip
+          retention-days: 30

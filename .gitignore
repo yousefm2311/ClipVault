@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+ClipVault.app/
+dmg-staging/
+*.dmg
+*.zip
+.DS_Store
+xcuserdata/

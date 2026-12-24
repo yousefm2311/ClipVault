@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: swift test
+
+      - name: Build ClipVault.app
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Package DMG and ZIP
+        run: |
+          ditto -c -k --keepParent ClipVault.app ClipVault-macOS.zip
+          mkdir -p dmg-staging
+          cp -R ClipVault.app dmg-staging/
+          ln -s /Applications dmg-staging/Applications
+          hdiutil create -volname ClipVault -srcfolder dmg-staging \
+            -ov -format UDZO ClipVault.dmg
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            ClipVault.dmg ClipVault-macOS.zip \
+            --title "ClipVault ${GITHUB_REF_NAME}" \
+            --generate-notes
