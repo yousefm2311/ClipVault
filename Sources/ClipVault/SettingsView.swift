@@ -143,6 +143,7 @@ struct SettingsView: View {
             Section("About") {
                 let stats = store.stats
                 LabeledContent("Version", value: AppInfo.version)
+                LabeledContent("Developer", value: "Yousef")
                 LabeledContent("History",
                                value: "\(stats.items) items · \(stats.pinned) pinned · \(stats.images) images")
                 LabeledContent("Storage",
