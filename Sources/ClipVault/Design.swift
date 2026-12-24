@@ -97,18 +97,16 @@ struct AppGlyph: View {
     var size: CGFloat = 64
     var body: some View {
         RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
-            .fill(LinearGradient(colors: [Color(red: 0.20, green: 0.55, blue: 1.0),
-                                          Color(red: 0.05, green: 0.35, blue: 0.95)],
-                                 startPoint: .top, endPoint: .bottom))
+            .fill(Color.white)
             .frame(width: size, height: size)
             .overlay(
                 Image(systemName: "doc.on.clipboard.fill")
                     .font(.system(size: size * 0.46, weight: .medium))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color(red: 0.0, green: 0.42, blue: 1.0))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
-                    .strokeBorder(.white.opacity(0.25), lineWidth: 0.5)
+                    .strokeBorder(.black.opacity(0.08), lineWidth: 0.5)
             )
     }
 }
